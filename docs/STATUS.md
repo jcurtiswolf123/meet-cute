@@ -63,6 +63,22 @@ sjc app plus us-east-2
 Neon; canonical domain is hellomutuals.com; Prelude still wired as the
 no-registration SMS path, default provider still twilio)
 
+## 2026-09-21: invites deliver; the resend button has no brake
+
+Checked from Joshua asking whether invite email works. It does: every intro
+invite since 9/9 is `sent`, zero `failed` in 14 days, and Resend reports
+`delivered` for today's four (Michael Blau, Bridget Harris, Brent Liang, Kiara
+Nirghin). SMS went out with Twilio SIDs; delivery status unchecked (no Twilio
+creds outside Fly).
+
+The defect is volume. A resend enqueues a fresh set even when the last set went
+out seconds earlier, and "Superseded" only cancels jobs still queued. Two clicks
+13 to 25 seconds apart today each mailed and texted all four people. Totals per
+person: Michael Blau and Bridget Harris 6 invites each since 9/9, Brent Liang
+and Kiara Nirghin 4 each. Fix wanted: refuse a resend within N hours of the
+last `sent` invite on that match. Also: Michael Blau is being introduced with
+0 photos.
+
 ## 2026-08-22: an operator-added member can arrive as a finished profile
 
 `quickAddPerson` has been the only way to put somebody on the roster who did not
