@@ -79,6 +79,15 @@ and Kiara Nirghin 4 each. Fix wanted: refuse a resend within N hours of the
 last `sent` invite on that match. Also: Michael Blau is being introduced with
 0 photos.
 
+Same day: six introductions sent at Joshua's instruction, one pass, no resends.
+Shawn Xu x Kristen McClellan, Ben Mathews x Margaret Jessiman, Milan Cvitkovic x
+Mary Catherine Nanda, Elliot Baker x Hallie Lomax, Andrew Udell x Sara Smoler,
+Cameron Schaeffer x Krysten Connely. 12 emails `delivered` per Resend, 10 texts
+sent (Margaret and Mary Catherine have no SMS consent). Created by a one-off
+script mirroring `createIntroduction`, run with `RESEND_INBOUND_DOMAIN=hellomutuals.com`
+because the local `.env` lacks it and Reply-To would otherwise drop, breaking
+reply-by-Y.
+
 ## 2026-08-22: an operator-added member can arrive as a finished profile
 
 `quickAddPerson` has been the only way to put somebody on the roster who did not
