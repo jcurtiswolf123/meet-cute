@@ -155,6 +155,11 @@ export async function requestMagicLink(formData: FormData) {
 // Operator-only magic link (studio sign-in). Sends a link only when the email
 // belongs to an active operator so members/applicants are not silently routed
 // to /app or /apply after clicking.
+//
+// A non-operator still gets the same "sent" page, so the form cannot enumerate
+// operators. A failed send to a real operator does not: on 2026-10-16 Resend
+// hit its monthly quota and this page kept saying "sent" for mail that was
+// refused, which sent the debugging toward the inbox instead of the provider.
 export async function requestOperatorMagicLink(formData: FormData) {
   const email = normalizeEmail(String(formData.get("email") || ""));
   const h = await headers();
@@ -182,8 +187,12 @@ export async function requestOperatorMagicLink(formData: FormData) {
       const link = `${base}/auth/verify?token=${encodeURIComponent(token)}`;
       const code = await createLoginCode(email);
       const { subject, html, text } = magicLinkEmail(link, code);
-      await sendEmail({ to: email, subject, html, text });
+      const result = await sendEmail({ to: email, subject, html, text });
       void purgeExpiredAuth();
+      if (!result.ok) {
+        console.error("[auth] operator magic link send failed:", result.error);
+        redirect("/studio/login?error=send");
+      }
     }
   } else if (!base) {
     console.error("[auth] NEXT_PUBLIC_APP_URL must be set in production to send magic links");

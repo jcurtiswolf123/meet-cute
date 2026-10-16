@@ -7,12 +7,14 @@ export function OperatorLoginPanel({
   sent,
   expired,
   notOperator,
+  sendFailed,
   email,
   codeError,
 }: {
   sent?: boolean;
   expired?: boolean;
   notOperator?: boolean;
+  sendFailed?: boolean;
   email?: string;
   codeError?: string;
 }) {
@@ -36,6 +38,11 @@ export function OperatorLoginPanel({
             <p className="text-sm text-claret">
               That email is not registered for studio access. Use your operator email, or ask
               a super admin to add you from Team.
+            </p>
+          )}
+          {sendFailed && (
+            <p className="text-sm text-claret">
+              We could not send the link just now. Try again in a minute.
             </p>
           )}
           {expired && (

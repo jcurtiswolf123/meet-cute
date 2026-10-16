@@ -20,6 +20,7 @@ export default async function StudioLogin({
         sent={sp.sent === "1"}
         expired={sp.error === "expired"}
         notOperator={sp.error === "not-operator"}
+        sendFailed={sp.error === "send"}
         email={sp.email}
         codeError={sp.error}
       />
