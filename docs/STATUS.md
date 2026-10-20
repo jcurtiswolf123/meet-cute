@@ -63,6 +63,22 @@ sjc app plus us-east-2
 Neon; canonical domain is hellomutuals.com; Prelude still wired as the
 no-registration SMS path, default provider still twilio)
 
+## 2026-10-20: no sign-in email since 10/16, Resend account over its monthly quota
+
+Every Mutuals send since 2026-10-16 23:21Z is `failed` at Resend with no
+message id: six sign-in links (four to josh@, one to Margaret Jessiman). Resend
+answers a direct send with `429 monthly_quota_exceeded`. The quota is
+account-wide: artemisdataco.com, archivebroker.com and
+updates.shiftsupportnetwork.com share it and are failing too. Artemis sent ~87
+on 10/16 (50 bounced) right before the cutoff.
+
+The app cannot see this: the restricted send key gets a 200 and the failure is
+async, so `/login` says "Check your email". Code, DNS, domain verification and
+the form are all fine (both JS and no-JS form paths verified to mint tokens).
+
+Fix: upgrade the Resend plan or wait for the cycle reset. A one-off 60-minute
+sign-in link was minted for josh@ directly in LoginToken on 10/20.
+
 ## 2026-09-21: invites deliver; the resend button has no brake
 
 Checked from Joshua asking whether invite email works. It does: every intro
