@@ -63,6 +63,13 @@ sjc app plus us-east-2
 Neon; canonical domain is hellomutuals.com; Prelude still wired as the
 no-registration SMS path, default provider still twilio)
 
+## 2026-11-12: sign-in email works again
+
+- Resend quota reset with the November cycle; every Mutuals send since 11/01 delivered.
+- Live test 20:34Z: `/api/mobile/login` for josh@ returned `sent`, Resend `delivered`, landed in Inbox (not Spam).
+- 13 sends failed 10/18 to 10/31 and never retried. Locked out then: ellieaustinwriter@gmail.com (5 tries), kristenmcclellan02@gmail.com, baker.c.elliot@gmail.com, margaret.jessiman@gmail.com. Three 10/20 introductions failed too (caseyjflint, samantharatiner, jtwolf93).
+- Risk open: quota is shared with Artemis, archivebroker and Shift; one Artemis blast kills Mutuals sign-in again, and `/login` still says "Check your email" because failure is async.
+
 ## 2026-10-20: no sign-in email since 10/16, Resend account over its monthly quota
 
 Every Mutuals send since 2026-10-16 23:21Z is `failed` at Resend with no
